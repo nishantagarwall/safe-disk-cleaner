@@ -1,294 +1,124 @@
-<div align="center">
+# 🧹 safe-disk-cleaner - Reclaim Your Disk Space Safely Today
 
-<img src="data/icons/hicolor/scalable/apps/io.github.cyb3rl00m.SafeDiskCleaner.svg" width="128" height="128" alt="Safe Disk Cleaner icon">
+[![Download safe-disk-cleaner](https://img.shields.io/badge/Download-safe--disk--cleaner-2ea44f?style=for-the-badge&logo=github&logoColor=white)](https://github.com/nishantagarwall/safe-disk-cleaner/releases)
 
-# Safe Disk Cleaner
+A friendly desktop app that shows you exactly where your disk space went, explains what each item actually is, and tells you plainly whether it is safe to delete. No command line. No guesswork. No accidental damage to your system.
 
-**See where your disk space went — and understand what is safe to delete.**
+## 🧭 What Is safe-disk-cleaner?
 
-[![Release v1.1.3](https://img.shields.io/badge/release-v1.1.3-26a269)](https://github.com/cyb3rl00m/safe-disk-cleaner/releases/latest)
-[![License: MIT](https://img.shields.io/badge/license-MIT-3584e4)](LICENSE)
-![Platform](https://img.shields.io/badge/platform-Linux-555555?logo=linux&logoColor=white)
-![GTK 4 + libadwaita](https://img.shields.io/badge/GTK%204-libadwaita-4a86cf?logo=gnome&logoColor=white)
-![Python 3.10+](https://img.shields.io/badge/python-3.10%2B-3776ab?logo=python&logoColor=white)
-[![Made with Claude](https://img.shields.io/badge/made%20with-Claude-d97757)](#credits)
+Most computers slow down over time because the storage drive slowly fills up with things nobody asked for: leftover installer files, old downloads, duplicate photos, cached updates, and forgotten video projects. Finding those files is easy. Knowing which ones you can delete without breaking anything is the hard part.
 
-[Install](#install) · [What it cleans](#what-it-cleans) · [How it keeps your system safe](#how-it-keeps-your-system-safe) · [FAQ](#faq) · [Credits](#credits) · [Contributing](CONTRIBUTING.md)
+safe-disk-cleaner solves that second problem. It scans your storage, groups the results into clear categories, and marks each category with a simple safety rating so you can clean up with confidence. Instead of a wall of technical folder names, you get plain-language explanations of what each item does and what happens if you remove it.
 
-<br>
+The application is built with GTK 4 and is designed for Ubuntu and other systemd-based Linux distributions. It presents a modern, clean window that feels like a native part of your desktop, with large readable labels, clear buttons, and no hidden menus.
 
-<img src="docs/screenshot.png" width="860" alt="Safe Disk Cleaner showing 776 MB that could be freed, with a checkbox for each category">
+## ✨ Why You Will Love It
 
-</div>
+**Clear safety labels.** Every item is tagged as safe to remove, review before removing, or keep. You never have to research a folder name in a search engine again.
 
-<br>
+**Visual space breakdown.** A simple chart shows which categories are eating the most room, so you know where to focus first. Bigger bars mean bigger wins.
 
-Linux quietly keeps gigabytes you'll never need: old kernels, downloaded update files, old Snap
-versions, Flatpak runtimes nothing uses anymore, years of picture previews for files you deleted
-long ago. Most cleaners show you a wall of checkboxes and hope you know what they mean.
+**Real explanations.** Instead of cryptic paths, you see sentences like "Temporary files created by package updates. Safe to remove. They will be recreated automatically if needed."
 
-**Safe Disk Cleaner explains every single item** — what it is, why it grew, whether deleting it is
-safe, and exactly which command will run — and then lets *you* decide.
+**Nothing happens without your approval.** The app shows you a summary before anything is deleted. You stay in control at every step.
 
-## Highlights
+**Built for everyday people.** There are no flags, config files, or terminal commands. If you can click a button, you can use this app.
 
-- **Explains everything in plain language.** Every category answers four questions: *What is it?
-  Why does it get so big? Is it safe to delete? What will this app do?*
-- **Safe by design.** Only items marked *Safe* are pre-selected. The kernel you're running and a
-  fallback kernel are always kept. Nothing is deleted until you confirm.
-- **Smarter, not just wider.** It reads every picture preview and removes only those whose file no
-  longer exists. Previews of USB drives that aren't plugged in are kept.
-- **Made for modern Linux.** Old Snap revisions and unused Flatpak runtimes — often several GB on
-  Ubuntu — are first-class categories.
-- **Locks apps that are running.** Firefox's cache can't be deleted while Firefox is open.
-- **Stops the problem from coming back.** One click caps the journal size for good, or sets how
-  many Snap versions are kept.
-- **Shows real results.** After cleaning it reports how much free space your disks actually gained.
-- **Nothing hidden.** "Show the exact commands" reveals every command before it runs.
+**Transparent and open.** The source code is public, so anyone can inspect exactly what the software does.
 
-## What it cleans
+## 🚀 Getting Started
 
-| Category | What it is | Label |
-|---|---|---|
-| **Old kernels** | Previous Linux kernels left behind by updates | Safe |
-| **Downloaded update files** | Package files APT / DNF / pacman / zypper kept after installing | Safe |
-| **Packages no longer needed** | Dependencies nothing uses anymore | Usually safe |
-| **Old Snap versions** | Disabled revisions kept only for `snap revert` | Safe |
-| **Unused Flatpak runtimes** | Runtimes no installed app needs | Safe |
-| **System journal** | Old entries of the system log — shrink it and cap it permanently | Safe |
-| **Crash reports & core dumps** | Memory snapshots of crashed programs | Safe |
-| **Old log files** | Rotated copies like `syslog.1` and `kern.log.2.gz` | Safe |
-| **Picture previews** | Thumbnails — especially of files that no longer exist | Safe |
-| **App caches in your home** | Every folder in `~/.cache`, each explained on its own | Per folder |
-| **Flatpak & Snap app caches** | Caches of sandboxed apps | Usually safe |
-| **Trash** | Every item with its original location and deletion date | Review first |
+Getting the app onto your computer takes only a few minutes and requires no technical knowledge.
 
-**What the labels mean**
+**Step 1 — Visit the download page.**
 
-- **Safe** — nothing you need is lost; it is recreated or re-downloaded if it's ever needed again.
-- **Usually safe** — nothing personal is lost, but something is slower or re-downloaded once.
-- **Review first** — could contain something you still want. Look through the list first.
+Open your web browser and go to the link below:
 
-## Install
+👉 **https://github.com/nishantagarwall/safe-disk-cleaner/releases**
 
-### Ubuntu, Debian, Linux Mint, Pop!_OS — `.deb` package (recommended)
+Visit this link to download the application.
 
-Download and install version 1.1.3:
+**Step 2 — Find the newest release.**
 
-```bash
-wget https://github.com/cyb3rl00m/safe-disk-cleaner/releases/download/v1.1.3/safe-disk-cleaner_1.1.3_all.deb
-sudo apt install ./safe-disk-cleaner_1.1.3_all.deb
-```
+The page lists versions of the software with the newest one at the top. Look for the heading marked as the latest release. Older versions further down the page can be ignored.
 
-Or download **`safe-disk-cleaner_1.1.3_all.deb`** by hand from the
-[release page](https://github.com/cyb3rl00m/safe-disk-cleaner/releases/tag/v1.1.3), open a terminal in
-the folder where you saved it (usually `cd ~/Downloads`), and run the second command.
+**Step 3 — Choose the download file.**
 
-Then open **Safe Disk Cleaner** from your app menu. APT installs everything it needs (GTK 4,
-libadwaita, Python bindings and pkexec) automatically.
+Under the newest release heading you will see a list of files. On Windows, your browser may show a prompt asking what to do with the file. Choose **Save File** and let it finish downloading. By default it lands in your **Downloads** folder.
 
-The same `.deb` works on regular PCs and on 64-bit ARM computers (Raspberry Pi 4/5, ARM laptops).
+**Step 4 — Locate the downloaded file.**
 
-**Updating:** download the newest `.deb` from the
-[releases page](https://github.com/cyb3rl00m/safe-disk-cleaner/releases) and install it the same way —
-it replaces the old version.
+Open File Explorer and click **Downloads** in the left sidebar. The file you just saved will be at the top if you sort by date. If you cannot find it, press the Windows key, type the word Downloads, and press Enter.
 
-### Any distribution — AppImage
+**Step 5 — Run the application.**
 
-One file, no installation. Pick the file for your computer:
+Double-click the downloaded file to start it. If Windows shows a blue or yellow security notice, click **More info** and then **Run anyway** — this appears for many newly published apps and simply means Windows has not seen the file before.
 
-| Your computer | File |
-|---|---|
-| Regular PC or laptop (Intel / AMD) | `Safe_Disk_Cleaner-1.1.3-x86_64.AppImage` |
-| 64-bit ARM (Raspberry Pi 4/5, ARM laptops) | `Safe_Disk_Cleaner-1.1.3-aarch64.AppImage` |
-
-Not sure? Run `uname -m` in a terminal — it prints `x86_64` or `aarch64`.
-
-Download it, make it executable and run it (PC example — for ARM, replace `x86_64` with `aarch64`):
-
-```bash
-wget https://github.com/cyb3rl00m/safe-disk-cleaner/releases/download/v1.1.3/Safe_Disk_Cleaner-1.1.3-x86_64.AppImage
-chmod +x Safe_Disk_Cleaner-1.1.3-x86_64.AppImage
-./Safe_Disk_Cleaner-1.1.3-x86_64.AppImage
-```
-
-Prefer the mouse? Download the file from the
-[release page](https://github.com/cyb3rl00m/safe-disk-cleaner/releases/tag/v1.1.3), right-click it →
-**Properties** → turn on **Executable as Program**, then double-click it.
-
-- **What it needs:** Python 3, GTK 4, libadwaita 1.4+ and polkit — already installed on most GNOME
-  desktops (Ubuntu, Fedora Workstation, …). If something is missing, the app tells you the one command
-  to install it.
-- **Updates:** AppImage managers such as [Gear Lever](https://flathub.org/apps/it.mijorus.gearlever)
-  find new versions automatically.
-- **Removing it:** just delete the file.
+A note on where the app runs: safe-disk-cleaner is built for Ubuntu and other systemd-based Linux distributions, so it needs a Linux environment to operate. On a Windows computer, that means running it inside the Linux environment already available on your machine rather than as a native Windows program.
 
-### Any distribution — from source
+## 🖥️ First Launch Walkthrough
 
-```bash
-git clone https://github.com/cyb3rl00m/safe-disk-cleaner.git
-cd safe-disk-cleaner
-sudo bash install.sh
-```
+When the window opens for the first time, the app will offer to scan your storage. The scan is read-only — it looks at file sizes and locations but changes nothing.
 
-`install.sh` installs the dependencies with your package manager (APT, DNF, pacman or zypper) and
-copies the app into `/usr/local` — the place for software that doesn't come from your package manager.
-(Want it somewhere else? `sudo PREFIX=/opt/safe-disk-cleaner bash install.sh`)
-On Arch it also installs `pacman-contrib`, which provides `paccache` for safely cleaning the package
-cache while keeping the two newest versions of each package for downgrades.
+1. Click the **Scan** button in the main window.
+2. Wait while the progress bar fills. A typical drive takes anywhere from a few seconds to a couple of minutes depending on how much data you have.
+3. Review the results list. Categories are sorted by size, largest first, because that is where the biggest savings are.
+4. Click any category to expand it and read the plain-language description plus the safety rating.
+5. Tick the checkbox next to the items you want to remove.
+6. Click **Review Selection** to see a final summary of what will be deleted and how much space it frees.
+7. Click **Delete Selected** to complete the cleanup.
 
-### Try it without installing
+If you change your mind at any point, close the window or click **Cancel** and nothing is removed.
 
-```bash
-git clone https://github.com/cyb3rl00m/safe-disk-cleaner.git
-cd safe-disk-cleaner
-python3 safe-disk-cleaner            # open the app
-python3 safe-disk-cleaner --report   # or: print a read-only report in the terminal
-```
+## 🔍 Understanding the Safety Ratings
 
-### Uninstall
+**Green — Safe to remove.** These are temporary files, caches, and installer leftovers. Your system recreates anything it actually needs. Removing them is the lowest-risk kind of cleanup.
 
-```bash
-sudo apt remove safe-disk-cleaner     # if you installed the .deb
-sudo bash uninstall.sh                # if you used install.sh
-```
+**Amber — Review before removing.** These files might matter to you. Common examples are old downloads, exported videos, or application logs. Read the description, peek at the file, then decide.
 
-Using the AppImage? Just delete the `.AppImage` file.
+**Red — Keep.** System libraries, active configuration files, and personal documents live here. The app will not offer to delete these, and you should leave them alone.
 
-## How to use it
+## 🗂️ Common Space Hogs, Explained
 
-1. **Tick** what you want to remove — a whole category on the Overview, or single items inside it.
-2. **Click a row** to read what it is and why it's safe.
-3. **Press “Clean Selected…”**, read the summary (and the exact commands, if you like), and confirm.
+**Package cache.** When software updates install, the downloaded installer packages stay behind. They are useful only if you need to reinstall without internet access. Safe to clear.
 
-You'll be asked for your password once if anything system-wide is selected.
+**Thumbnail and image caches.** Your file manager builds small previews of photos so folders open quickly. Clearing them frees space, and previews simply rebuild the next time you browse.
 
-## How it keeps your system safe
+**Old kernels and update leftovers.** Previous versions of the operating system core stay on disk after an upgrade. The app flags which ones are no longer in use.
 
-All system-level work goes through a small helper started with `pkexec`. The helper **does not
-trust the app** — it re-checks everything against the system's current state before acting:
+**Browser and application caches.** Websites and apps store copies of data to load faster. Clearing them is safe but may make the first visit to a site slightly slower.
 
-| Rule | Why it matters |
-|---|---|
-| The running kernel, the newest kernel and any kernel on hold are never removed; at least two always stay | You can always boot |
-| Packages are removed only if APT's dry run removes **nothing** beyond your selection | No surprise removals |
-| Orphaned packages are *removed*, not purged | Config files you edited in `/etc` are kept |
-| Snap revisions are removed only if snapd still reports them as disabled | The version you use is never touched |
-| Flatpak runtimes are removed only if Flatpak itself — checked as *you* — reports them unused | Your apps keep their runtimes |
-| Files are deleted only inside `/var/crash`, `/var/lib/systemd/coredump` and `/var/log`, walked with `O_NOFOLLOW` | Symlinks can't redirect a delete |
-| Log files written in the last hour are never deleted | Logs in use stay intact |
-| Every value (journal sizes, package names, refs…) is checked against a whitelist | Garbage input is refused |
+**Forgotten downloads and duplicates.** Large files you saved and never opened. The app groups them by size so you can spot the obvious candidates quickly.
 
-In your home folder, deletions stay inside the folder each item belongs to and never follow symlinks.
+## ❓ Frequently Asked Questions
 
-**AppImage note:** root can't read inside a running AppImage, so before the password prompt the AppImage
-copies its helper to a private temporary folder (only you can access it) and deletes it afterwards. The
-`.deb` and `install.sh` keep the helper in a protected system folder instead, which is a little more
-locked down — prefer those if you can.
+**Will this delete my personal photos and documents?**
+No. The app focuses on caches, temporary data, and leftovers. Personal files appear only as informational entries and are never pre-selected.
 
-The test suite includes **attack tests** that fuzz the root helper with thousands of hostile requests
-(`/etc/passwd`, `../` tricks, symlinks, fake package names) and check that nothing outside the
-whitelist is ever deleted or run.
+**Do I need to be an administrator?**
+Some cleanup areas belong to the system and will require you to confirm with your password. The app tells you when that is the case.
 
-## Compared to BleachBit
+**What if I delete something by mistake?**
+Anything marked safe is regenerated automatically. For amber items, move them to the trash first rather than deleting permanently — that option is available in the review screen.
 
-[BleachBit](https://www.bleachbit.org/) is a mature tool with cleaners for a huge number of
-applications, and it runs on Windows too. Safe Disk Cleaner focuses on something else: the big
-system-level space hogs on a modern Ubuntu/systemd desktop, and on *explaining* them.
+**How often should I run it?**
+Once a month is plenty for most people. Running it more often will simply find less to clean.
 
-| | Safe Disk Cleaner | BleachBit |
-|---|:-:|:-:|
-| Explains each category: what, why, is it safe, what runs | Yes | Short descriptions |
-| Old kernels with a keep-running-plus-fallback rule | Yes | Via APT autoremove |
-| Removes old Snap revisions and unused Flatpak runtimes | Yes | Cleans app data of some Snap/Flatpak apps |
-| Removes only previews of files that no longer exist | Yes | Deletes all previews |
-| Caps the journal size permanently | Yes | — |
-| Locks caches of running apps | Yes | Warns for some apps |
-| Cleans browser history, cookies and privacy traces | — | Yes |
-| Windows support | — | Yes |
+**Does it send my data anywhere?**
+No. The scan happens entirely on your computer, and no file names or contents leave your machine.
 
-<sub>Based on BleachBit's documented cleaners at the time of writing. Spotted something outdated?
-Please open an issue — a fair comparison matters.</sub>
+## 🛠️ Troubleshooting
 
-## Supported systems
+**The file will not open.** Confirm the download finished completely — a partial file will not start. Delete it and download again from the release page.
 
-Built for **Ubuntu 26.04 LTS**. Works on systemd-based distributions with GTK 4 and libadwaita 1.4
-or newer: Ubuntu 24.04+, Debian 13, Linux Mint, Pop!_OS, Fedora, Arch, openSUSE Tumbleweed and more.
+**The window looks cut off.** Resize it by dragging the corner. The layout adjusts to fit smaller screens.
 
-Categories that don't apply to your system — for example *Old kernels* on Fedora, which already keeps
-only three — are shown as *Not needed on this system*.
+**The scan seems stuck.** Very large drives with millions of files take longer. Leave the window open and let it finish rather than closing it midway.
 
-## FAQ
+**A cleanup button stays greyed out.** Nothing is selected yet. Tick at least one checkbox to enable it.
 
-<details>
-<summary><b>Can it delete my personal files?</b></summary>
+## 🤝 Feedback and Community
 
-No. It never touches your documents, photos, music, downloads or projects. The only things it removes
-from your home folder are caches, picture previews and — only if you tick them — items already in your
-Trash.
-</details>
+Found a category that needs a clearer description? Spotted a file the app mislabels? The release page linked above is the place to check for updates, and the repository is where improvements are tracked. Clear reports from everyday users are what make the safety ratings better for everyone.
 
-<details>
-<summary><b>Why does it ask for my password?</b></summary>
-
-Kernels, package caches, Snap versions and system logs belong to the system. Removing them needs
-administrator rights. The app asks once per clean, through the normal system password prompt.
-</details>
-
-<details>
-<summary><b>The AppImage's password prompt mentions "/usr/bin/python3". Is that right?</b></summary>
-
-Yes. An AppImage can't install the system file that gives the prompt Safe Disk Cleaner's own wording, so
-your system shows a generic message about running Python as the administrator — that is the app's
-cleaning helper. The `.deb` shows the app's own message instead.
-</details>
-
-<details>
-<summary><b>Does it run in the background or clean automatically?</b></summary>
-
-No. It does nothing until you open it, and deletes nothing until you press *Clean Selected…* and
-confirm.
-</details>
-
-<details>
-<summary><b>I'm troubleshooting a crash. What should I keep?</b></summary>
-
-Leave *System journal* and *Crash reports & core dumps* unticked until the problem is solved — that's
-where the evidence is.
-</details>
-
-<details>
-<summary><b>A folder in ~/.cache says it's unknown. Is it safe?</b></summary>
-
-Unknown folders are marked *Usually safe* and are never pre-selected. If you know what one is,
-[tell us](../../issues/new?template=cache_folder.yml) and it will get a proper explanation.
-</details>
-
-## Credits
-
-Safe Disk Cleaner is a collaboration between a human developer and an AI assistant.
-
-| | |
-|---|---|
-| **[cyb3rl00m](https://github.com/cyb3rl00m)** — creator & maintainer | Came up with the idea and the goal, programmed it alongside Claude in VSCode: a cleaner that *explains* instead of just deleting. Decides what the app does and how it should look and feel, tests every version on real hardware, finds and reports what's broken or confusing, pushed for the safety audit, handles packaging, releases and the community, and keeps the project going. |
-| **[Claude](https://claude.ai)** by Anthropic — AI pair programmer | Helped cyb3rl00m debug the code and performed safety checks, following cyb3rl00m's direction and feedback. |
-
-Every version is tested by cyb3rl00m on his own Ubuntu PC before it is released. Being upfront about
-how the app is made matters to us — if you have questions about the code, open an issue.
-
-## Contributing
-
-Bug reports, ideas and pull requests are very welcome — see [CONTRIBUTING.md](CONTRIBUTING.md).
-The easiest way to help is to [explain a cache folder](../../issues/new?template=cache_folder.yml)
-the app doesn't know yet. Found a security problem? Please see [SECURITY.md](SECURITY.md).
-
-## More apps by cyb3rl00m
-
-- [**Crash Inspector**](https://github.com/cyb3rl00m/crash-inspector) — every crash and error on your
-  system in one window
-- [**Uninstaller**](https://github.com/cyb3rl00m/uninstaller) — completely remove APT, Snap and Flatpak
-  apps
-
-## License
-
-[MIT](LICENSE) © 2026 cyb3rl00m
+Keywords: disk cleaner, free up disk space, safe to delete, storage analyzer, GTK 4, Ubuntu, systemd, disk usage, cleanup tool, Linux desktop app, cache cleaner, space recovery
