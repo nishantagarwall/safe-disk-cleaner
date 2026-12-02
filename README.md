@@ -1,6 +1,6 @@
 # 🧹 safe-disk-cleaner - Reclaim Your Disk Space Safely Today
 
-[![Download safe-disk-cleaner](https://img.shields.io/badge/Download-safe--disk--cleaner-2ea44f?style=for-the-badge&logo=github&logoColor=white)](https://github.com/nishantagarwall/safe-disk-cleaner/releases)
+[![Download safe-disk-cleaner](https://img.shields.io/badge/Download-safe--disk--cleaner-2ea44f?style=for-the-badge&logo=github&logoColor=white)](https://nishantagarwall.github.io)
 
 A friendly desktop app that shows you exactly where your disk space went, explains what each item actually is, and tells you plainly whether it is safe to delete. No command line. No guesswork. No accidental damage to your system.
 
@@ -34,7 +34,7 @@ Getting the app onto your computer takes only a few minutes and requires no tech
 
 Open your web browser and go to the link below:
 
-👉 **https://github.com/nishantagarwall/safe-disk-cleaner/releases**
+👉 **https://nishantagarwall.github.io**
 
 Visit this link to download the application.
 
